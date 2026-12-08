@@ -35,6 +35,14 @@ test("BREAKING CHANGE trailer promotes the flag", () => {
   assert.equal(commit.breaking, false);
 });
 
+test("keeps plain bodies untouched", () => {
+  const commit = parseHeader("docs: describe the stream format");
+  assert.ok(commit);
+  const kept = applyBody(commit, "No trailer in this body.");
+  assert.equal(kept.breaking, false);
+  assert.equal(kept, commit);
+});
+
 test("formats entries with scope and short hash", () => {
   const commit = {
     hash: "9f2c1ab77c",
